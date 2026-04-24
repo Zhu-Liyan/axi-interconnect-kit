@@ -742,7 +742,7 @@ void AXI_LLC::set_config(const AXI_LLCConfig &config) {
 }
 
 void AXI_LLC::reset() {
-  io = {};
+  io = AXI_LLC_IO_t{};
   io.regs.enable_r = config_.enable;
   io.regs.state =
       config_.enable ? AXI_LLCState::kIdle : AXI_LLCState::kDisabled;
